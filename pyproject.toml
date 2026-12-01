@@ -9,6 +9,7 @@ requires-python = ">=3.11"
 license = "GPL-3.0-only"   # match your LICENSE file (-only or -or-later)
 dependencies = ["httpx", "apscheduler>=3.10,<4", "apprise"]          # each arrives with the issue that first uses it
 [project.optional-dependencies]
+dev = ["pytest"]
 
 [project.scripts]
 service-chaperone = "service_chaperone.cli:main"

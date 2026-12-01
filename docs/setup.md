@@ -1,6 +1,6 @@
 # Setting up Service Chaperone
 
-> **Status:** Service Chaperone installs, reads a config file listing what to monitor, and checks websites, proxies, and TCP ports on a schedule—either in your terminal or in the background via systemd. It pauses alerts when your own internet drops and shows a desktop notification when a service goes down or recovers.
+> **Status:** Service Chaperone installs, reads a config file listing what to monitor, and checks websites, proxies, and TCP ports on a schedule—either in your terminal or in the background via systemd. It pauses alerts when your own internet drops and shows a desktop notification (and/or sends email/Apprise alerts) when a service goes down or recovers.
 
 This guide gets Service Chaperone installed from a clone of the repository. If you want to work on the code, jump to [For contributors](#for-contributors-development-setup).
 
@@ -196,7 +196,7 @@ git clone https://github.com/hackingerror404/ServiceChaperone.git
 cd ServiceChaperone
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e .
+pip install -e ".[dev]"
 service-chaperone --version
 ```
 
@@ -204,7 +204,15 @@ Run `pip install -e .` again only when you change `dependencies` or `[project.sc
 
 ### Checking your changes
 
-The project checks changes with small scripts in `dev/` rather than an automated test suite. Run the ones that match what you changed, and paste their output into your pull request.
+Run the automated test suite first—it covers the core retry engine, connectivity self-check, config validation, secret redaction, and Apprise notifier with no internet required:
+
+```bash
+pytest
+```
+
+All tests in `tests/test_core.py` should pass in under a second.
+
+For deeper manual and live-socket checks, run the scripts in `dev/` that match what you changed and paste their output into your pull request:
 
 **Website check.** Start the local test server in one terminal and run the checks in another:
 
@@ -237,7 +245,7 @@ The last line should read `Finished with 0 failure(s).`
 python dev/try_config.py
 ```
 
-The last line should read `25 of 25 cases passed.`
+The last line should read `42 of 42 cases passed.`
 
 **Scheduling.** With the fake server running as above, this takes about a minute (add `--seconds 20` for a quicker run):
 
