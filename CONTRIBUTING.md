@@ -1,6 +1,6 @@
 # Contributing to Service Chaperone
 
-Service Chaperone is a small, free Linux program that watches websites, proxies, ports, and messaging bots and tells you when one goes down. It is maintained by one person, so a good first contribution can be small: a bug report, a typo fix, or a test.
+Service Chaperone is a small, free Linux program that watches websites, proxies, and ports and tells you when one goes down. It is maintained by one person, so a good first contribution can be small: a bug report, a typo fix, or a test.
 
 ## Get started
 
@@ -12,6 +12,9 @@ If you do only one thing first, get Service Chaperone running on your own machin
 4. **Pick one and say so.** Comment on the issue that you're taking it, then start.
 
 Not sure where to begin? Issues labeled `good first issue` are meant for newcomers. If you found a problem that isn't listed, open an issue first, even for a small fix.
+
+Onboarding: [docs/onboarding.md](docs/onboarding.md).
+Architecture: [docs/architecture.md](docs/architecture.md).
 
 ## Picking work
 
