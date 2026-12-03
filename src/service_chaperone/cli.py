@@ -32,6 +32,15 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="path to the config file (default: ~/.config/service-chaperone/config.toml)",
     )
+    check = commands.add_parser(
+        "check-config",
+        help="read a config file and report whether it is valid, without starting any monitoring",
+    )
+    check.add_argument(
+        "--config",
+        type=Path,
+        help="path to the config file (default: ~/.config/service-chaperone/config.toml)",
+    )
     return parser
 
 def setup_logging() -> None:
@@ -71,8 +80,20 @@ def run_command(args) -> int:
             scheduler.shutdown(wait=False)
     return 0
 
+def check_config_command(args) -> int:
+    try:
+        config = load_config(args.config)
+    except ConfigError as exc:
+        print(f"{PROG}: {exc}", file=sys.stderr)
+        return 1
+
+    print(f"OK: {len(config.monitors)} monitors")
+    return 0
+
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "run":
         return run_command(args)
+    if args.command == "check-config":
+        return check_config_command(args)
     return 0
