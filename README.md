@@ -6,9 +6,9 @@
 
 **How to Contribute**: Visit [this](/CONTRIBUTING.md) link to learn about the CONTRIBUTING process.
 
-To view the onboarding instructions, click [here](docs/onboarding.md).
-To view the project's architecture, click [here](docs/architecture.md).
-To view the project's license, click [here](/LICENSE).
+To view the onboarding instructions, click [here](docs/onboarding.md).  
+To view the project's architecture, click [here](docs/architecture.md).  
+To view the project's license, click [here](/LICENSE).  
 To view the project's proposal, click [here](docs/proposal.md).  
-To view the project's design, click [here](docs/design.md).
-To view the project's test results, click [here](docs/test-results.md).
+To view the project's design, click [here](docs/design.md).  
+To view the project's test results, click [here](docs/test-results.md).  
